@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b49"><meta name="description" content="Pengumuman resmi seleksi Sinta Vira Adikara.">
+<title>Congratulations — Sinta Vira Adikara</title>
+<style>
+:root{--navy:#142844;--navy2:#203b5d;--silver:#dce2eb;--champ:#d9c69e;--ivory:#f7f0e3;--plum:#493b4b}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:28px 16px;display:grid;place-items:center;color:var(--ivory);background:radial-gradient(ellipse at 50% 0%,#395579 0%,#1b3454 42%,#0d192b 100%);font-family:Georgia,'Times New Roman',serif}
+.wrap{width:min(100%,560px);margin:auto}.card{position:relative;overflow:hidden;text-align:center;padding:clamp(25px,6vw,43px) clamp(20px,6vw,42px);border:1px solid #b7a77f;border-radius:25px;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(5,15,29,.2));box-shadow:0 28px 80px #050c18a8;animation:appear .9s ease both}
+.card:before,.card:after{position:absolute;color:var(--champ);opacity:.7;font-size:25px;content:'✦'}.card:before{top:16px;left:19px}.card:after{right:19px;bottom:16px}
+.crest{width:58px;height:58px;margin:0 auto 17px;border:1px solid #cdbb91;border-radius:50%;display:grid;place-items:center;color:var(--champ);font-size:27px;box-shadow:0 0 28px #d9c69e22}
+.eyebrow,.brand,.label,.sub{font-family:Arial,sans-serif}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--silver);line-height:1.7}.headline{font-size:clamp(27px,7vw,42px);letter-spacing:.035em;color:#fff2d9;margin:14px 0 8px}.brand{font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1.9;color:var(--champ)}.rule{height:1px;background:linear-gradient(90deg,transparent,#bba97f,transparent);margin:24px 0}.welcome{font-size:29px;color:#f3e4c5;margin:0 0 10px}.intro{max-width:390px;margin:0 auto;color:#e0e6ef;font:15px/1.75 Arial,sans-serif}.details{margin:25px 0 17px;padding:20px;text-align:left;border:1px solid #71839b;border-radius:15px;background:#08172a55}.label{font-size:10px;letter-spacing:.17em;color:var(--champ);margin-bottom:9px}.name{font-size:clamp(19px,5vw,24px);line-height:1.4;overflow-wrap:anywhere;color:#fff}.status{display:inline-block;margin-top:8px;padding:9px 15px;border:1px solid #a9c7ad;border-radius:30px;background:#35534266;color:#e5f3e3;font:700 11px Arial,sans-serif;letter-spacing:.12em}.note{padding:16px;text-align:left;border:1px solid #8a7890;border-radius:13px;background:#493b4b99;color:#f3eaf0;font:12px/1.7 Arial,sans-serif}.note strong{display:block;margin-bottom:6px;color:#ead7ae;font-size:10px;letter-spacing:.14em}.footer{margin:24px 0 8px;color:#f2dfba;font-size:clamp(19px,5vw,24px);letter-spacing:.055em}.sub{font-size:10px;letter-spacing:.24em;color:#c9d2df}.state{padding:18px 10px;color:#e6eaf0;font:14px/1.6 Arial,sans-serif}.hidden{display:none!important}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body><main class="wrap"><section class="card" id="announcement" aria-live="polite">
+<div class="crest" aria-hidden="true">✦</div><div class="eyebrow">OFFICIAL SELECTION ANNOUNCEMENT</div><h1 class="headline">CONGRATULATIONS!</h1><div class="brand">OFFICIAL SINTA VIRA ADIKARA<br>S V A</div><div class="rule"></div>
+<div id="loading" class="state">Menyiapkan pengumuman untukmu…</div>
+<div id="content" class="hidden"><h2 class="welcome">SELAMAT!</h2><p class="intro">Kamu terpilih menjadi bagian dari pasukan Dewi Sinta.</p>
+<div class="details"><div class="label">NAMA PESERTA</div><div class="name" id="participant">—</div><div class="rule" style="margin:17px 0"></div><div class="label">STATUS</div><div class="status">LOLOS SELEKSI</div></div>
+<div class="note"><strong>✦ NOTE / PEMBERITAHUAN</strong>Pengumuman ini bersifat rahasia. Jangan disebarluaskan kepada pihak lain. Penyebaran pengumuman ini dianggap sebagai pengunduran diri.</div>
+<div class="rule"></div><div class="footer">WELCOME TO SQUAD SINTA</div><div class="sub">SINTA VIRA ADIKARA</div></div>
+<div id="error" class="state hidden">Link pengumuman tidak valid atau sudah tidak tersedia. Silakan hubungi panitia SVA.</div>
+</section></main>
+<script>
+(async()=>{const token=new URLSearchParams(location.search).get('token');const loading=document.getElementById('loading');const content=document.getElementById('content');const error=document.getElementById('error');if(!token){loading.classList.add('hidden');error.classList.remove('hidden');return;}try{const r=await fetch('/.netlify/functions/verify-token?token='+encodeURIComponent(token));const data=await r.json();if(!r.ok||!data.valid||!data.name)throw new Error('invalid');document.getElementById('participant').textContent=data.name;loading.classList.add('hidden');content.classList.remove('hidden');}catch(e){loading.classList.add('hidden');error.classList.remove('hidden');}})();
+</script></body></html>

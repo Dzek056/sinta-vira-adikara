@@ -119,16 +119,15 @@ body{
 }
 
 .crest{
-  width:58px;
-  height:58px;
+  display:block;
+  width:145px;
+  max-width:65%;
+  height:auto;
   margin:0 auto 17px;
-  border:1px solid #cdbb91;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--champ);
-  font-size:27px;
-  box-shadow:0 0 28px #d9c69e22;
+  object-fit:contain;
+  border:none;
+  border-radius:0;
+  box-shadow:none;
 }
 
 .eyebrow,.brand,.label,.sub{
@@ -313,7 +312,9 @@ body{
 </div>
 
 <div class="card-content">
-<div class="crest" aria-hidden="true">✦</div>
+<img src="aset/logo-sva.png"
+     alt="Logo Resmi SVA"
+     class="crest">
 <div class="eyebrow">OFFICIAL SELECTION ANNOUNCEMENT</div>
 <h1 class="headline">CONGRATULATIONS!</h1>
 

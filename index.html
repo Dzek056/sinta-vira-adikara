@@ -71,7 +71,28 @@ body{
   height:100%;
   display:block;
 }
+/* ORNAMEN PARANG ATAS DAN BAWAH */
+.parang{
+  position:absolute;
+  left:38px;
+  right:38px;
+  height:17px;
+  pointer-events:none;
+  opacity:.85;
+  z-index:0;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 7px,
+      #d9c69e 8px 9px,
+      transparent 10px 15px
+    );
+  border-top:1px solid #d9c69e88;
+  border-bottom:1px solid #dce2eb66;
+}
 
+.parang-top{top:13px}
+.parang-bottom{bottom:13px}
 /* ISI KARTU */
 .card-content{
   position:relative;
@@ -253,7 +274,8 @@ body{
 <body>
 <main class="wrap">
 <section class="card" id="announcement" aria-live="polite">
-
+<div class="parang parang-top" aria-hidden="true"></div>
+<div class="parang parang-bottom" aria-hidden="true"></div>
 <!-- BATIK KAWUNG KIRI -->
 <div class="batik-side batik-left" aria-hidden="true">
 <svg viewBox="0 0 32 160" preserveAspectRatio="none">

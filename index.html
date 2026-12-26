@@ -52,7 +52,6 @@ body{
   animation:appear .9s ease both;
 }
 
-/* DEKORASI ATAS DAN BAWAH */
 .ornament{
   position:absolute;
   left:34px;
@@ -80,7 +79,6 @@ body{
 .ornament-top{top:15px}
 .ornament-bottom{bottom:15px}
 
-/* ISI KARTU */
 .card-content{
   position:relative;
   z-index:1;
@@ -112,9 +110,6 @@ body{
   height:auto;
   margin:0 auto 17px;
   object-fit:contain;
-  border:none;
-  border-radius:0;
-  box-shadow:none;
 }
 
 .eyebrow,.brand,.label,.sub{
@@ -233,6 +228,17 @@ body{
   margin-bottom:10px;
 }
 
+.motto{
+  margin:12px auto 20px;
+  max-width:390px;
+  color:#e8d4a9;
+  font-family:Georgia,serif;
+  font-size:13px;
+  font-style:italic;
+  line-height:1.8;
+  text-align:center;
+}
+
 .state{
   padding:18px 10px;
   color:#e6eaf0;
@@ -240,6 +246,66 @@ body{
 }
 
 .hidden{display:none!important}
+
+/* LAYAR PEMBUKA */
+.ready-title{
+  margin:20px 0 12px;
+  color:#fff2d9;
+  font-size:clamp(30px,8vw,43px);
+  letter-spacing:.04em;
+}
+
+.ready-text{
+  max-width:350px;
+  margin:0 auto 25px;
+  color:#e0e6ef;
+  font:14px/1.8 Arial,sans-serif;
+}
+
+.main-button{
+  display:inline-block;
+  width:100%;
+  max-width:290px;
+  padding:16px 20px;
+  border:1px solid #f0dfb8;
+  border-radius:40px;
+  background:linear-gradient(135deg,#d9c69e,#a98d5d);
+  color:#172b49;
+  font:700 12px Arial,sans-serif;
+  letter-spacing:.13em;
+  cursor:pointer;
+  box-shadow:0 8px 25px #0005;
+  transition:transform .2s,filter .2s;
+}
+
+.main-button:active{
+  transform:scale(.97);
+}
+
+.main-button:disabled{
+  opacity:.65;
+  cursor:wait;
+}
+
+.count-number{
+  margin:20px 0;
+  color:#fff2d9;
+  font-size:clamp(75px,20vw,110px);
+  font-weight:bold;
+  text-shadow:0 0 35px #d9c69e88;
+  animation:countPop .8s ease both;
+}
+
+.count-label{
+  color:#d9c69e;
+  font:11px Arial,sans-serif;
+  letter-spacing:.25em;
+}
+
+@keyframes countPop{
+  from{opacity:0;transform:scale(.5)}
+  to{opacity:1;transform:scale(1)}
+}
 
 /* ANIMASI MUNCUL */
 @keyframes appear{
@@ -273,24 +339,18 @@ body{
   }
 }
 
-/* HORMATI PENGATURAN REDUKSI ANIMASI */
 @media(prefers-reduced-motion:reduce){
   .card,.wrap{animation:none}
 }
-  .motto{
-  margin:12px auto 20px;
-  max-width:390px;
-  color:#e8d4a9;
-  font-family:Georgia,serif;
-  font-size:13px;
-  font-style:italic;
-  line-height:1.8;
-  text-align:center;
-  }
 </style>
 </head>
 
 <body>
+
+<!-- MUSIK LATAR -->
+<audio id="bgMusic" src="assets/celebration-pop.mp3"
+       preload="auto" loop></audio>
+
 <main class="wrap">
 <section class="card" id="announcement" aria-live="polite">
 
@@ -318,6 +378,28 @@ S V A
 Menyiapkan pengumuman untukmu…
 </div>
 
+<!-- LAYAR ARE YOU READY -->
+<div id="readyScreen" class="hidden">
+  <h2 class="ready-title">ARE YOU READY?</h2>
+
+  <p class="ready-text">
+    Ada kabar spesial yang sudah menunggumu.
+    Siapkan dirimu untuk membuka pengumuman ini!
+  </p>
+
+  <button type="button" class="main-button" id="startButton">
+    BUKA PENGUMUMAN
+  </button>
+</div>
+
+<!-- HITUNG MUNDUR -->
+<div id="countdownScreen" class="hidden">
+  <div class="count-label">PENGUMUMAN AKAN DIBUKA DALAM</div>
+  <div class="count-number" id="countNumber">3</div>
+  <div class="count-label">GOOD LUCK!</div>
+</div>
+
+<!-- ISI PENGUMUMAN -->
 <div id="content" class="hidden">
 
 <h2 class="welcome">SELAMAT!</h2>
@@ -333,7 +415,7 @@ Kamu terpilih menjadi bagian dari pasukan Dewi Sinta.
 <div class="rule" style="margin:17px 0"></div>
 
 <div class="label">STATUS</div>
-<div class="status">LOLOS SELEKSI</div>
+<div class="status">LOLOS</div>
 </div>
 
 <div class="note">
@@ -345,14 +427,17 @@ Pengumuman ini bersifat rahasia. Jangan disebarluaskan kepada pihak lain. Penyeb
 
 <div class="footer">WELCOME TO SQUAD SINTA</div>
 <div class="sub">SINTA VIRA ADIKARA</div>
+
 <div class="motto">
-  “Anggun dalam sikap, teguh dalam prinsip,
-  berani dalam perjuangan, luhur dalam kehormatan.”
+“Anggun dalam sikap, teguh dalam prinsip,
+berani dalam perjuangan, luhur dalam kehormatan.”
 </div>
+
 </div>
 
 <div id="error" class="state hidden">
-Link pengumuman tidak valid atau sudah tidak tersedia. Silakan hubungi panitia SVA.
+Link pengumuman tidak valid atau sudah tidak tersedia.
+Silakan hubungi panitia SVA.
 </div>
 
 </div>
@@ -362,9 +447,15 @@ Link pengumuman tidak valid atau sudah tidak tersedia. Silakan hubungi panitia S
 <script>
 (async()=>{
   const token=new URLSearchParams(location.search).get('token');
+
   const loading=document.getElementById('loading');
+  const readyScreen=document.getElementById('readyScreen');
+  const countdownScreen=document.getElementById('countdownScreen');
+  const countNumber=document.getElementById('countNumber');
   const content=document.getElementById('content');
   const error=document.getElementById('error');
+  const startButton=document.getElementById('startButton');
+  const music=document.getElementById('bgMusic');
 
   if(!token){
     loading.classList.add('hidden');
@@ -381,13 +472,47 @@ Link pengumuman tidak valid atau sudah tidak tersedia. Silakan hubungi panitia S
     }
 
     document.getElementById('participant').textContent=data.name;
+
     loading.classList.add('hidden');
-    content.classList.remove('hidden');
+    readyScreen.classList.remove('hidden');
 
   }catch(e){
     loading.classList.add('hidden');
     error.classList.remove('hidden');
   }
+
+  startButton.addEventListener('click',()=>{
+    startButton.disabled=true;
+
+    // Musik dimulai setelah peserta menekan tombol.
+    music.volume=0.75;
+    music.play().catch(()=>{
+      // Pengumuman tetap berjalan jika audio gagal diputar.
+    });
+
+    readyScreen.classList.add('hidden');
+    countdownScreen.classList.remove('hidden');
+
+    let number=3;
+    countNumber.textContent=number;
+
+    const timer=setInterval(()=>{
+      number--;
+
+      if(number>0){
+        countNumber.textContent=number;
+
+        // Memulai ulang animasi angka.
+        countNumber.style.animation='none';
+        void countNumber.offsetWidth;
+        countNumber.style.animation='countPop .8s ease both';
+      }else{
+        clearInterval(timer);
+        countdownScreen.classList.add('hidden');
+        content.classList.remove('hidden');
+      }
+    },1000);
+  });
 })();
 </script>
 

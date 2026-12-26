@@ -1,4 +1,51 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b49"><title>Admin SVA — Buat Link Peserta</title>
 <style>:root{--navy:#142844;--navy2:#203b5d;--champ:#d9c69e;--ivory:#f7f0e3}*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:22px 15px;display:grid;place-items:center;background:radial-gradient(ellipse at top,#395579,#142844 60%,#0d192b);color:var(--ivory);font-family:Arial,sans-serif}.panel{width:min(100%,490px);padding:28px;border:1px solid #b7a77f;border-radius:20px;background:#142844eF;box-shadow:0 24px 70px #050c18a8}.crest{text-align:center;color:var(--champ);font-size:28px}.eyebrow{text-align:center;color:#dce2eb;font-size:10px;letter-spacing:.2em;margin:8px 0 10px}h1{text-align:center;font:26px Georgia,serif;color:#f3e4c5;margin:0 0 8px}.desc{text-align:center;color:#cbd5e2;font-size:13px;line-height:1.6;margin:0 0 24px}label{display:block;color:var(--champ);font-size:11px;letter-spacing:.08em;margin:15px 0 7px}input{width:100%;padding:13px;border-radius:9px;border:1px solid #8090a6;background:#f8f7f3;color:#172b49;font-size:15px}button{width:100%;padding:13px;border:0;border-radius:9px;background:var(--champ);color:#172b49;font-weight:700;font-size:14px;margin-top:16px;cursor:pointer}button:disabled{opacity:.6}.result{display:none;margin-top:18px;padding:14px;border:1px solid #71839b;border-radius:12px;background:#08172a66;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.result a{color:#f2dfba}.copy{margin-top:10px;background:#dce2eb}.msg{min-height:18px;margin-top:12px;color:#f1d9b7;font-size:12px;line-height:1.5}.foot{text-align:center;color:#aebed0;font-size:10px;margin-top:22px}</style></head><body><main class="panel"><div class="crest">✦</div><div class="eyebrow">SINTA VIRA ADIKARA • SVA</div><h1>ADMIN PENGUMUMAN</h1><p class="desc">Buat link pribadi khusus untuk peserta yang lolos seleksi pasukan Dewi Sinta.</p>
 <form id="form"><label for="password">KATA SANDI ADMIN</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi admin"><label for="name">NAMA PESERTA YANG LOLOS</label><input id="name" maxlength="90" autocomplete="off" required placeholder="Contoh: Alya Putri"><button id="submit" type="submit">BUAT LINK PRIBADI</button></form><div class="msg" id="msg" role="status"></div><div class="result" id="result"><div>LINK PRIBADI PESERTA:</div><a id="url" href="#" target="_blank" rel="noopener"></a><button class="copy" id="copy" type="button">SALIN LINK</button></div><div class="foot">HALAMAN ADMIN • JANGAN BAGIKAN KATA SANDI</div></main>
-<script>const form=document.getElementById('form'),msg=document.getElementById('msg'),result=document.getElementById('result'),submit=document.getElementById('submit'),urlEl=document.getElementById('url');let currentUrl='';form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Membuat link…';result.style.display='none';submit.disabled=true;try{const r=await fetch('/.netlify/functions/create-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('password').value,name:document.getElementById('name').value.trim()})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Gagal membuat link.');currentUrl=d.url;urlEl.href=currentUrl;urlEl.textContent=currentUrl;result.style.display='block';msg.textContent='Link berhasil dibuat. Kirim secara pribadi kepada peserta.';}catch(err){msg.textContent=err.message;}finally{submit.disabled=false;}});document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentUrl);document.getElementById('copy').textContent='LINK TERSALIN';}catch(e){msg.textContent='Salin link dengan menekan lama alamat di atas.';}});</script></body></html>
+<script>
+const form=document.getElementById('form');
+const msg=document.getElementById('msg');
+const result=document.getElementById('result');
+const submit=document.getElementById('submit');
+const urlEl=document.getElementById('url');
+let currentUrl='';
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  msg.textContent='Membuat link…';
+  result.style.display='none';
+  submit.disabled=true;
+
+  try{
+    const r=await fetch('/api/create-link',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        password:document.getElementById('password').value,
+        name:document.getElementById('name').value.trim()
+      })
+    });
+
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||'Gagal membuat link.');
+
+    currentUrl=d.link;
+    urlEl.href=currentUrl;
+    urlEl.textContent=currentUrl;
+    result.style.display='block';
+    msg.textContent='Link berhasil dibuat. Kirim secara pribadi kepada peserta.';
+  }catch(err){
+    msg.textContent=err.message;
+  }finally{
+    submit.disabled=false;
+  }
+});
+
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(currentUrl);
+    document.getElementById('copy').textContent='LINK TERSALIN';
+  }catch(e){
+    msg.textContent='Salin link dengan menekan lama alamat di atas.';
+  }
+});
+</script>

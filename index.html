@@ -439,10 +439,17 @@ Silakan hubungi panitia SVA.
   startButton.addEventListener('click',()=>{
     startButton.disabled=true;
 
-    music.volume=0.75;
-    music.play().catch(()=>{
-      // Pengumuman tetap berjalan jika audio gagal.
-    });
+    music.volume = 1;
+music.muted = false;
+music.currentTime = 0;
+
+const musicPromise = music.play();
+
+if (musicPromise !== undefined) {
+  musicPromise.catch((err) => {
+    alert("Musik gagal diputar: " + err.message);
+  });
+}
 
     readyScreen.classList.add('hidden');
     countdownScreen.classList.remove('hidden');

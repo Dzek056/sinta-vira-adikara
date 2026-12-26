@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -35,7 +34,9 @@ body{
 .wrap{
   width:min(100%,560px);
   margin:auto;
+  animation:float 5s ease-in-out 1s infinite;
 }
+
 .card{
   position:relative;
   overflow:hidden;
@@ -51,47 +52,34 @@ body{
   animation:appear .9s ease both;
 }
 
-/* ORNAMEN BATIK KAWUNG SISI KIRI DAN KANAN */
-.batik-side{
+/* DEKORASI ATAS DAN BAWAH */
+.ornament{
   position:absolute;
-  top:90px;
-  bottom:90px;
-  width:23px;
-  opacity:.85;
+  left:34px;
+  right:34px;
+  height:13px;
   pointer-events:none;
-  z-index:0;
-}
-
-.batik-left{left:7px}
-.batik-right{right:7px}
-
-.batik-side svg{
-  width:100%;
-  height:100%;
-  display:block;
-}
-/* ORNAMEN PARANG ATAS DAN BAWAH */
-.parang{
-  position:absolute;
-  left:38px;
-  right:38px;
-  height:17px;
-  pointer-events:none;
-  opacity:.85;
-  z-index:0;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      transparent 0 7px,
-      #d9c69e 8px 9px,
-      transparent 10px 15px
-    );
-  border-top:1px solid #d9c69e88;
+  z-index:2;
+  opacity:.9;
+  border-top:1px solid #d9c69e;
   border-bottom:1px solid #dce2eb66;
 }
 
-.parang-top{top:13px}
-.parang-bottom{bottom:20px}
+.ornament:before{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  left:50%;
+  top:1px;
+  transform:translateX(-50%) rotate(45deg);
+  background:var(--champ);
+  border:1px solid #fff0cf;
+}
+
+.ornament-top{top:15px}
+.ornament-bottom{bottom:15px}
+
 /* ISI KARTU */
 .card-content{
   position:relative;
@@ -253,9 +241,24 @@ body{
 
 .hidden{display:none!important}
 
+/* ANIMASI MUNCUL */
 @keyframes appear{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
+  from{
+    opacity:0;
+    transform:translateY(18px);
+    filter:blur(4px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+}
+
+/* ANIMASI MELAYANG */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
 }
 
 @media(max-width:380px){
@@ -263,11 +266,16 @@ body{
     padding-left:30px;
     padding-right:30px;
   }
-  .batik-side{width:17px}
+
+  .ornament{
+    left:25px;
+    right:25px;
+  }
 }
 
+/* HORMATI PENGATURAN REDUKSI ANIMASI */
 @media(prefers-reduced-motion:reduce){
-  .card{animation:none}
+  .card,.wrap{animation:none}
 }
 </style>
 </head>
@@ -275,49 +283,18 @@ body{
 <body>
 <main class="wrap">
 <section class="card" id="announcement" aria-live="polite">
-<div class="parang parang-top" aria-hidden="true"></div>
-<div class="parang parang-bottom" aria-hidden="true"></div>
-<!-- BATIK KAWUNG KIRI -->
-<div class="batik-side batik-left" aria-hidden="true">
-<svg viewBox="0 0 32 160" preserveAspectRatio="none">
-<defs>
-<pattern id="kawungLeft" width="32" height="32" patternUnits="userSpaceOnUse">
-<g fill="none" stroke="#d9c69e" stroke-width="1.2">
-<ellipse cx="16" cy="7" rx="5" ry="8"/>
-<ellipse cx="25" cy="16" rx="8" ry="5"/>
-<ellipse cx="16" cy="25" rx="5" ry="8"/>
-<ellipse cx="7" cy="16" rx="8" ry="5"/>
-<circle cx="16" cy="16" r="2.5" stroke="#dce2eb"/>
-</g>
-</pattern>
-</defs>
-<rect width="32" height="160" fill="url(#kawungLeft)"/>
-</svg>
-</div>
 
-<!-- BATIK KAWUNG KANAN -->
-<div class="batik-side batik-right" aria-hidden="true">
-<svg viewBox="0 0 32 160" preserveAspectRatio="none">
-<defs>
-<pattern id="kawungRight" width="32" height="32" patternUnits="userSpaceOnUse">
-<g fill="none" stroke="#d9c69e" stroke-width="1.2">
-<ellipse cx="16" cy="7" rx="5" ry="8"/>
-<ellipse cx="25" cy="16" rx="8" ry="5"/>
-<ellipse cx="16" cy="25" rx="5" ry="8"/>
-<ellipse cx="7" cy="16" rx="8" ry="5"/>
-<circle cx="16" cy="16" r="2.5" stroke="#dce2eb"/>
-</g>
-</pattern>
-</defs>
-<rect width="32" height="160" fill="url(#kawungRight)"/>
-</svg>
-</div>
+<div class="ornament ornament-top" aria-hidden="true"></div>
+<div class="ornament ornament-bottom" aria-hidden="true"></div>
 
 <div class="card-content">
+
 <img src="assets/logo-sva.png"
      alt="Logo Resmi SVA"
      class="crest">
+
 <div class="eyebrow">OFFICIAL SELECTION ANNOUNCEMENT</div>
+
 <h1 class="headline">CONGRATULATIONS!</h1>
 
 <div class="brand">
@@ -332,7 +309,9 @@ Menyiapkan pengumuman untukmu…
 </div>
 
 <div id="content" class="hidden">
+
 <h2 class="welcome">SELAMAT!</h2>
+
 <p class="intro">
 Kamu terpilih menjadi bagian dari pasukan Dewi Sinta.
 </p>
@@ -340,7 +319,9 @@ Kamu terpilih menjadi bagian dari pasukan Dewi Sinta.
 <div class="details">
 <div class="label">NAMA PESERTA</div>
 <div class="name" id="participant">—</div>
+
 <div class="rule" style="margin:17px 0"></div>
+
 <div class="label">STATUS</div>
 <div class="status">LOLOS SELEKSI</div>
 </div>
@@ -351,8 +332,10 @@ Pengumuman ini bersifat rahasia. Jangan disebarluaskan kepada pihak lain. Penyeb
 </div>
 
 <div class="rule"></div>
+
 <div class="footer">WELCOME TO SQUAD SINTA</div>
 <div class="sub">SINTA VIRA ADIKARA</div>
+
 </div>
 
 <div id="error" class="state hidden">
@@ -387,11 +370,13 @@ Link pengumuman tidak valid atau sudah tidak tersedia. Silakan hubungi panitia S
     document.getElementById('participant').textContent=data.name;
     loading.classList.add('hidden');
     content.classList.remove('hidden');
+
   }catch(e){
     loading.classList.add('hidden');
     error.classList.remove('hidden');
   }
 })();
 </script>
+
 </body>
 </html>

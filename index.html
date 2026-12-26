@@ -24,6 +24,35 @@
 <div class="rule"></div><div class="footer">WELCOME TO SQUAD SINTA</div><div class="sub">SINTA VIRA ADIKARA</div></div>
 <div id="error" class="state hidden">Link pengumuman tidak valid atau sudah tidak tersedia. Silakan hubungi panitia SVA.</div>
 </section></main>
+<
 <script>
-(async()=>{const token=new URLSearchParams(location.search).get('token');const loading=document.getElementById('loading');const content=document.getElementById('content');const error=document.getElementById('error');if(!token){loading.classList.add('hidden');error.classList.remove('hidden');return;}try{const r=await fetch('/.netlify/functions/verify-token?token='+encodeURIComponent(token));const data=await r.json();if(!r.ok||!data.valid||!data.name)throw new Error('invalid');document.getElementById('participant').textContent=data.name;loading.classList.add('hidden');content.classList.remove('hidden');}catch(e){loading.classList.add('hidden');error.classList.remove('hidden');}})();
-</script></body></html>
+(async()=>{
+  const token=new URLSearchParams(location.search).get('token');
+  const loading=document.getElementById('loading');
+  const content=document.getElementById('content');
+  const error=document.getElementById('error');
+
+  if(!token){
+    loading.classList.add('hidden');
+    error.classList.remove('hidden');
+    return;
+  }
+
+  try{
+    const r=await fetch('/api/verify-token?token='+encodeURIComponent(token));
+    const data=await r.json();
+
+    if(!r.ok||!data.success||!data.name){
+      throw new Error('invalid');
+    }
+
+    document.getElementById('participant').textContent=data.name;
+    loading.classList.add('hidden');
+    content.classList.remove('hidden');
+  }catch(e){
+    loading.classList.add('hidden');
+    error.classList.remove('hidden');
+  }
+})();
+</script>
+  /body></html>
